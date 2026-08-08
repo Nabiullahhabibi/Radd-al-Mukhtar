@@ -1,23 +1,37 @@
-import '../database/daos/reader_dao.dart';
+import '../database/app_database.dart';
+import '../database/daos/topic_dao.dart';
 
 class ReaderRepository {
-  final ReaderDao _dao;
+  final TopicDao _topicDao;
 
-  const ReaderRepository(this._dao);
+  const ReaderRepository(this._topicDao);
 
-  Future<Topic?> getTopic(int id) {
-    return _dao.getTopic(id);
+  // ----------------------------------------------------------
+  // Reader
+  // ----------------------------------------------------------
+
+  Future<Topic?> loadTopic(int topicId) {
+    return _topicDao.getTopic(topicId);
   }
 
-  Future<List<Reference>> getReferences(int topicId) {
-    return _dao.getReferences(topicId);
-  }
-
-  Future<Topic?> getNextTopic(int id) {
-    return _dao.getNextTopic(id);
-  }
-
-  Future<Topic?> getPreviousTopic(int id) {
-    return _dao.getPreviousTopic(id);
+  Future<List<Topic>> loadTopics(int chapterId) {
+    return _topicDao.getTopics(chapterId);
   }
 }
+
+
+/*  
+Later we'll extend it with:
+
+loadReferences()
+
+nextTopic()
+
+previousTopic()
+
+saveReadingPosition()
+
+restoreReadingPosition()
+
+
+*/

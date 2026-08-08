@@ -1,32 +1,26 @@
-import '../database/daos/settings_dao.dart';
 import '../database/app_database.dart';
+import '../database/daos/settings_dao.dart';
 
 class SettingsRepository {
-  final SettingsDao _dao;
+  final SettingsDao _settingsDao;
 
-  const SettingsRepository(this._dao);
+  const SettingsRepository(this._settingsDao);
+
+  // ----------------------------------------------------------
+  // Settings
+  // ----------------------------------------------------------
 
   Future<Setting?> getSettings() {
-    return _dao.getSettings();
+    return _settingsDao.getSettings();
   }
 
-  Future<void> saveSettings(SettingsCompanion companion) {
-    return _dao.saveSettings(companion);
+  Stream<Setting?> watchSettings() {
+    return _settingsDao.watchSettings();
   }
 
-  Future<void> updateTheme(String theme) {
-    return _dao.updateTheme(theme);
-  }
-
-  Future<void> updateFontFamily(String fontFamily) {
-    return _dao.updateFontFamily(fontFamily);
-  }
-
-  Future<void> updateFontSize(double size) {
-    return _dao.updateFontSize(size);
-  }
-
-  Future<void> updateLineHeight(double lineHeight) {
-    return _dao.updateLineHeight(lineHeight);
+  Future<void> updateSettings(
+    SettingsCompanion companion,
+  ) {
+    return _settingsDao.updateSettings(companion);
   }
 }

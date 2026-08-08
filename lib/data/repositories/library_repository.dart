@@ -1,23 +1,28 @@
-import '../database/daos/library_dao.dart';
+import '../database/app_database.dart';
+import '../database/daos/book_dao.dart';
 
 class LibraryRepository {
-  final LibraryDao _dao;
+  final BookDao _bookDao;
 
-  const LibraryRepository(this._dao);
+  const LibraryRepository(this._bookDao);
+
+  // ----------------------------------------------------------
+  // Books
+  // ----------------------------------------------------------
 
   Future<List<Book>> getBooks() {
-    return _dao.getBooks();
+    return _bookDao.getBooks();
   }
 
   Future<Book?> getBook(int id) {
-    return _dao.getBook(id);
+    return _bookDao.getBook(id);
   }
 
-  Future<List<Chapter>> getChapters(int bookId) {
-    return _dao.getChapters(bookId);
+  Stream<List<Book>> watchBooks() {
+    return _bookDao.watchBooks();
   }
 
-  Future<List<Topic>> getTopics(int chapterId) {
-    return _dao.getTopics(chapterId);
+  Stream<Book?> watchBook(int id) {
+    return _bookDao.watchBook(id);
   }
 }

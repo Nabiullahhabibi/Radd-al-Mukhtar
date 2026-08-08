@@ -5,16 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 
-/// Application bootstrap.
-///
-/// All startup initialization belongs here.
-///
-/// Examples:
-/// - Database initialization
-/// - Shared preferences
-/// - Logging
-/// - Dependency injection
-/// - Error handling
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
