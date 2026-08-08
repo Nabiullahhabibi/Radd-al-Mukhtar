@@ -1,59 +1,97 @@
+import 'package:flutter/material.dart';
+
 import '../../data/database/app_database.dart';
+import '../../data/database/tables/settings.dart';
 import '../../data/seed/database_seeder.dart';
 import '../../data/seed/seed_loader.dart';
 
+
 class InitializationService {
+
   final AppDatabase database;
 
-  InitializationService(this.database);
+
+  InitializationService(
+    this.database,
+  );
+
 
   Future<void> initialize() async {
+
+ debugPrint('INITIALIZATION: started');
+
+  debugPrint('INITIALIZATION: checking database');
+
     await _seedDatabaseIfNeeded();
 
-    await _createDefaultSettings();
+  debugPrint('INITIALIZATION: database ready');
 
-    // Future:
-    // await _runMigrations();
-    // await _verifyDatabase();
-    // await _loadFonts();
+    await _createDefaultSettings();
+      debugPrint('INITIALIZATION: settings ready');
+
+  debugPrint('INITIALIZATION: completed');
+
   }
 
-  // --------------------------------------------------------
-  // Seed Database
-  // --------------------------------------------------------
+
+  // ============================================================
+  // SEED DATABASE
+  // ============================================================
 
   Future<void> _seedDatabaseIfNeeded() async {
-    final hasBooks =
-        await (database.select(database.books)..limit(1))
-            .getSingleOrNull();
 
-    if (hasBooks != null) {
+    final existingBook =
+        await (
+          database.select(
+            database.books,
+          )..limit(1)
+        ).getSingleOrNull();
+
+
+    if (existingBook != null) {
       return;
     }
+
 
     final seeder = DatabaseSeeder(
+
       database: database,
+
       loader: SeedLoader(),
+
     );
 
+
     await seeder.seed();
+
   }
 
-  // --------------------------------------------------------
-  // Default Settings
-  // --------------------------------------------------------
+
+  // ============================================================
+  // DEFAULT SETTINGS
+  // ============================================================
 
   Future<void> _createDefaultSettings() async {
-    final settings =
-        await (database.select(database.settings)..limit(1))
-            .getSingleOrNull();
 
-    if (settings != null) {
+    final existingSettings =
+        await (
+          database.select(
+            database.settings,
+          )..limit(1)
+        ).getSingleOrNull();
+
+
+    if (existingSettings != null) {
       return;
     }
 
-    await database.into(database.settings).insert(
-          SettingsCompanion.insert(),
-        );
+
+    await database.into(
+      database.settings,
+    ).insert(
+      SettingsCompanion.insert(),
+    );
+
   }
+
 }

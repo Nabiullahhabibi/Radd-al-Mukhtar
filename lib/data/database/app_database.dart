@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
 import 'tables/books.dart';
 import 'tables/bookmarks.dart';
 import 'tables/chapters.dart';
@@ -11,9 +12,17 @@ import 'tables/references.dart';
 import 'tables/settings.dart';
 import 'tables/topics.dart';
 
+import 'daos/book_dao.dart';
+import 'daos/chapter_dao.dart';
+import 'daos/topic_dao.dart';
+import 'daos/bookmark_dao.dart';
+import 'daos/settings_dao.dart';
+
 import 'database_constants.dart';
 
+
 part 'app_database.g.dart';
+
 
 @DriftDatabase(
   tables: [
@@ -24,47 +33,77 @@ part 'app_database.g.dart';
     Bookmarks,
     Settings,
   ],
+
   daos: [
-    LibraryDao,
-    ReaderDao,
+    BookDao,
+    ChapterDao,
+    TopicDao,
     BookmarkDao,
     SettingsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  
-  AppDatabase() : super(_openConnection());
+
+  AppDatabase()
+      : super(
+          _openConnection(),
+        );
+
 
   @override
-  int get schemaVersion => DatabaseConstants.schemaVersion;
+  int get schemaVersion =>
+      DatabaseConstants.schemaVersion;
+
 
   @override
-  MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (Migrator m) async {
+  MigrationStrategy get migration =>
+      MigrationStrategy(
+
+        onCreate: (m) async {
           await m.createAll();
         },
 
-        onUpgrade: (Migrator m, int from, int to) async {
-          // Future database migrations.
+
+        onUpgrade: (m, from, to) async {
+
+          // Future migrations
+
         },
 
+
         beforeOpen: (details) async {
-          // Future database initialization.
+
+          // Future initialization
+
         },
+
       );
 }
 
+
+
 LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    final directory = await getApplicationDocumentsDirectory();
 
-    final file = File(
-      p.join(
-        directory.path,
-        DatabaseConstants.databaseName,
-      ),
-    );
+  return LazyDatabase(
+    () async {
 
-    return NativeDatabase.createInBackground(file);
-  });
+      final directory =
+          await getApplicationDocumentsDirectory();
+
+
+      final file =
+          File(
+            p.join(
+              directory.path,
+              DatabaseConstants.databaseName,
+            ),
+          );
+
+
+      return NativeDatabase.createInBackground(
+        file,
+      );
+    },
+  );
+
 }

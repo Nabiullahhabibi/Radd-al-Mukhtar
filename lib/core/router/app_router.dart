@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:radd_al_mukhtar/features/chapters/presentation/pages/chapters_page.dart';
+import 'package:radd_al_mukhtar/features/splash/presentation/pages/splash_page.dart';
 
 // import '../../features/about/presentation/pages/about_page.dart';
 // import '../../features/bookmarks/presentation/pages/bookmarks_page.dart';
@@ -23,60 +25,58 @@ abstract final class AppRouter {
     initialLocation: RoutePaths.splash,
 
     routes: [
-
       GoRoute(
         path: RoutePaths.splash,
         name: RouteNames.splash,
-        // builder: (context, state) => const SplashPage(),
+        builder: (context, state) => const SplashPage(),
       ),
 
-      GoRoute(
-        path: RoutePaths.library,
-        name: RouteNames.library,
-        // builder: (context, state) => const LibraryPage(),
-      ),
-
+      // GoRoute(
+      //   path: RoutePaths.library,
+      //   name: RouteNames.library,
+      //   // builder: (context, state) => const LibraryPage(),
+      // ),
       GoRoute(
         path: RoutePaths.chapters,
         name: RouteNames.chapters,
-        // builder: (context, state) => const ChaptersPage(),
+        builder: (context, state) => const ChaptersPage(),
       ),
 
-      GoRoute(
-        path: RoutePaths.topics,
-        name: RouteNames.topics,
-        // builder: (context, state) => const TopicsPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.topics,
+      //   name: RouteNames.topics,
+      //   // builder: (context, state) => const TopicsPage(),
+      // ),
 
-      GoRoute(
-        path: RoutePaths.reader,
-        name: RouteNames.reader,
-        // builder: (context, state) => const ReaderPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.reader,
+      //   name: RouteNames.reader,
+      //   // builder: (context, state) => const ReaderPage(),
+      // ),
 
-      GoRoute(
-        path: RoutePaths.search,
-        name: RouteNames.search,
-        // builder: (context, state) => const SearchPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.search,
+      //   name: RouteNames.search,
+      //   // builder: (context, state) => const SearchPage(),
+      // ),
 
-      GoRoute(
-        path: RoutePaths.bookmarks,
-        name: RouteNames.bookmarks,
-        // builder: (context, state) => const BookmarksPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.bookmarks,
+      //   name: RouteNames.bookmarks,
+      //   // builder: (context, state) => const BookmarksPage(),
+      // ),
 
-      GoRoute(
-        path: RoutePaths.settings,
-        name: RouteNames.settings,
-        // builder: (context, state) => const SettingsPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.settings,
+      //   name: RouteNames.settings,
+      //   // builder: (context, state) => const SettingsPage(),
+      // ),
 
-      GoRoute(
-        path: RoutePaths.about,
-        name: RouteNames.about,
-        // builder: (context, state) => const AboutPage(),
-      ),
+      // GoRoute(
+      //   path: RoutePaths.about,
+      //   name: RouteNames.about,
+      //   // builder: (context, state) => const AboutPage(),
+      // ),
     ],
 
     errorBuilder: (context, state) {

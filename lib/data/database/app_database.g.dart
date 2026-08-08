@@ -2410,6 +2410,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ReferencesTable references = $ReferencesTable(this);
   late final $BookmarksTable bookmarks = $BookmarksTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final BookDao bookDao = BookDao(this as AppDatabase);
+  late final ChapterDao chapterDao = ChapterDao(this as AppDatabase);
+  late final TopicDao topicDao = TopicDao(this as AppDatabase);
+  late final BookmarkDao bookmarkDao = BookmarkDao(this as AppDatabase);
+  late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();

@@ -1,5 +1,6 @@
 class SeedTopic {
 
+
   final String number;
 
   final String titleAr;
@@ -15,37 +16,71 @@ class SeedTopic {
   final int endPage;
 
 
+
   const SeedTopic({
+
     required this.number,
+
     required this.titleAr,
+
     required this.titlePs,
+
     required this.contentAr,
+
     required this.contentPs,
+
     required this.startPage,
+
     required this.endPage,
+
   });
+
+
 
 
   factory SeedTopic.fromJson(
     Map<String,dynamic> json,
   ){
 
+
     return SeedTopic(
 
-      number: json['number'],
+      number:
+          json['number']
+          .toString(),
 
-      titleAr: json['titleAr'],
 
-      titlePs: json['titlePs'],
+      titleAr:
+          json['titleAr']
+          ?.toString() ?? '',
 
-      contentAr: json['contentAr'],
 
-      contentPs: json['contentPs'],
+      titlePs:
+          json['titlePs']
+          ?.toString() ?? '',
 
-      startPage: json['startPage'],
 
-      endPage: json['endPage'],
+      contentAr:
+          json['contentAr']
+          ?.toString() ?? '',
+
+
+      contentPs:
+          json['contentPs']
+          ?.toString() ?? '',
+
+
+
+      startPage:
+    (json['startPage'] as num?)?.toInt() ?? 0,
+
+
+endPage:
+    (json['endPage'] as num?)?.toInt() ?? 0,
 
     );
+
+
   }
+
 }

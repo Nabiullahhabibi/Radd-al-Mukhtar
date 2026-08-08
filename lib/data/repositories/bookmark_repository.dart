@@ -1,27 +1,30 @@
+import '../database/app_database.dart';
 import '../database/daos/bookmark_dao.dart';
 
 class BookmarkRepository {
-  final BookmarkDao _dao;
+  final BookmarkDao _bookmarkDao;
 
-  const BookmarkRepository(this._dao);
+  const BookmarkRepository(this._bookmarkDao);
+
+  // ----------------------------------------------------------
+  // Bookmarks
+  // ----------------------------------------------------------
 
   Future<List<Bookmark>> getBookmarks() {
-    return _dao.getBookmarks();
+    return _bookmarkDao.getBookmarks();
   }
 
-  Future<bool> isBookmarked(int topicId) {
-    return _dao.isBookmarked(topicId);
-  }
-
-  Future<void> addBookmark(int topicId) {
-    return _dao.addBookmark(topicId);
+  Future<void> addBookmark(
+    BookmarksCompanion bookmark,
+  ) {
+    return _bookmarkDao.addBookmark(bookmark);
   }
 
   Future<void> removeBookmark(int topicId) {
-    return _dao.removeBookmark(topicId);
+    return _bookmarkDao.removeBookmark(topicId);
   }
 
-  Future<void> toggleBookmark(int topicId) {
-    return _dao.toggleBookmark(topicId);
+  Future<bool> isBookmarked(int topicId) {
+    return _bookmarkDao.isBookmarked(topicId);
   }
 }
