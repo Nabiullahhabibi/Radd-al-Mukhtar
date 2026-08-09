@@ -1,39 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:radd_al_mukhtar/core/router/route_paths.dart';
 
 import '../../../../data/database/app_database.dart';
 import '../providers/topics_provider.dart';
 import '../widgets/topic_list.dart';
+import 'package:go_router/go_router.dart';
 
 class TopicsPage extends ConsumerWidget {
   final int chapterId;
 
-  const TopicsPage({
-    super.key,
-    required this.chapterId,
-  });
+  const TopicsPage({super.key, required this.chapterId});
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    final topicsState = ref.watch(
-      topicsControllerProvider(chapterId),
-    );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final topicsState = ref.watch(topicsControllerProvider(chapterId));
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Topics',
-        ),
-      ),
+      appBar: AppBar(title: const Text('Topics')),
 
       body: topicsState.when(
         loading: () {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
 
         error: (error, stackTrace) {
@@ -43,40 +31,25 @@ class TopicsPage extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 48,
-                  ),
+                  const Icon(Icons.error_outline, size: 48),
 
                   const SizedBox(height: 16),
 
-                  Text(
-                    'Failed to load topics.',
-                    textAlign: TextAlign.center,
-                  ),
+                  Text('Failed to load topics.', textAlign: TextAlign.center),
 
                   const SizedBox(height: 8),
 
-                  Text(
-                    error.toString(),
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(error.toString(), textAlign: TextAlign.center),
 
                   const SizedBox(height: 20),
 
                   FilledButton(
                     onPressed: () {
                       ref
-                          .read(
-                            topicsControllerProvider(
-                              chapterId,
-                            ).notifier,
-                          )
+                          .read(topicsControllerProvider(chapterId).notifier)
                           .loadTopics(chapterId);
                     },
-                    child: const Text(
-                      'Retry',
-                    ),
+                    child: const Text('Retry'),
                   ),
                 ],
               ),
@@ -90,9 +63,10 @@ class TopicsPage extends ConsumerWidget {
 
             onTopicTap: (Topic topic) {
               // Reader navigation will be added next.
-              debugPrint(
-                'Selected topic: ${topic.id}',
-              );
+              // debugPrint(
+              //   'Selected topic: ${topic.id}',
+              // );
+              context.push(RoutePaths.readerForTopic(topic.id));
             },
           );
         },

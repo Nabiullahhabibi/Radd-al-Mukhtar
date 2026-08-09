@@ -1834,7 +1834,7 @@ class $BookmarksTable extends Bookmarks
     type: DriftSqlType.int,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES topics (id)',
+      'UNIQUE REFERENCES topics (id)',
     ),
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
@@ -1912,7 +1912,13 @@ class $BookmarksTable extends Bookmarks
 
 class Bookmark extends DataClass implements Insertable<Bookmark> {
   final int id;
+
+  /// The topic this bookmark belongs to.
+  ///
+  /// A topic can only have one bookmark.
   final int topicId;
+
+  /// When the bookmark was created.
   final DateTime createdAt;
   const Bookmark({
     required this.id,

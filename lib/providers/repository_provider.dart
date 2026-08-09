@@ -49,10 +49,10 @@ final topicsRepositoryProvider =
 final readerRepositoryProvider =
     Provider<ReaderRepository>((ref) {
   return ReaderRepository(
-    ref.watch(topicDaoProvider),
+    topicDao: ref.watch(topicDaoProvider),
+    bookmarkDao: ref.watch(bookmarkDaoProvider),
   );
 });
-
 // ------------------------------------------------------------
 // Bookmark
 // ------------------------------------------------------------
