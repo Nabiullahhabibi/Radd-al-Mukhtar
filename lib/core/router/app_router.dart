@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:radd_al_mukhtar/features/chapters/presentation/pages/chapters_page.dart';
+import 'package:radd_al_mukhtar/features/reader/presentation/pages/reader_page.dart';
 import 'package:radd_al_mukhtar/features/splash/presentation/pages/splash_page.dart';
 import 'package:radd_al_mukhtar/features/topics/presentation/pages/topics_page.dart';
 
@@ -32,11 +33,7 @@ abstract final class AppRouter {
         builder: (context, state) => const SplashPage(),
       ),
 
-      // GoRoute(
-      //   path: RoutePaths.library,
-      //   name: RouteNames.library,
-      //   // builder: (context, state) => const LibraryPage(),
-      // ),
+     
       GoRoute(
         path: RoutePaths.chapters,
         name: RouteNames.chapters,
@@ -52,42 +49,87 @@ abstract final class AppRouter {
           return TopicsPage(chapterId: chapterId);
         },
       ),
-      // GoRoute(
-      //   path: RoutePaths.topics,
-      //   name: RouteNames.topics,
-      //   // builder: (context, state) => const TopicsPage(),
-      // ),
 
-      // GoRoute(
-      //   path: RoutePaths.reader,
-      //   name: RouteNames.reader,
-      //   // builder: (context, state) => const ReaderPage(),
-      // ),
 
-      // GoRoute(
-      //   path: RoutePaths.search,
-      //   name: RouteNames.search,
-      //   // builder: (context, state) => const SearchPage(),
-      // ),
+       GoRoute(
+        path: RoutePaths.reader,
+        name: RouteNames.reader,
+        builder: (context, state) {
+          final topicId = int.parse(
+            state.pathParameters['topicId']!,
+          );
 
-      // GoRoute(
-      //   path: RoutePaths.bookmarks,
-      //   name: RouteNames.bookmarks,
-      //   // builder: (context, state) => const BookmarksPage(),
-      // ),
+          return ReaderPage(
+            topicId: topicId,
+          );
+        },
+      ),
 
-      // GoRoute(
-      //   path: RoutePaths.settings,
-      //   name: RouteNames.settings,
-      //   // builder: (context, state) => const SettingsPage(),
-      // ),
+         // -----------------------------------------------------------------------
+      // Search
+      // -----------------------------------------------------------------------
 
-      // GoRoute(
-      //   path: RoutePaths.about,
-      //   name: RouteNames.about,
-      //   // builder: (context, state) => const AboutPage(),
-      // ),
+      GoRoute(
+        path: RoutePaths.search,
+        name: RouteNames.search,
+        builder: (context, state) {
+          return const Scaffold(
+            body: Center(
+              child: Text('Search'),
+            ),
+          );
+        },
+      ),
+
+      // -----------------------------------------------------------------------
+      // Bookmarks
+      // -----------------------------------------------------------------------
+
+      GoRoute(
+        path: RoutePaths.bookmarks,
+        name: RouteNames.bookmarks,
+        builder: (context, state) {
+          return const Scaffold(
+            body: Center(
+              child: Text('Bookmarks'),
+            ),
+          );
+        },
+      ),
+
+      // -----------------------------------------------------------------------
+      // Settings
+      // -----------------------------------------------------------------------
+
+      GoRoute(
+        path: RoutePaths.settings,
+        name: RouteNames.settings,
+        builder: (context, state) {
+          return const Scaffold(
+            body: Center(
+              child: Text('Settings'),
+            ),
+          );
+        },
+      ),
+
+      // -----------------------------------------------------------------------
+      // About
+      // -----------------------------------------------------------------------
+
+      GoRoute(
+        path: RoutePaths.about,
+        name: RouteNames.about,
+        builder: (context, state) {
+          return const Scaffold(
+            body: Center(
+              child: Text('About'),
+            ),
+          );
+        },
+      ),
     ],
+
 
     errorBuilder: (context, state) {
       return Scaffold(
