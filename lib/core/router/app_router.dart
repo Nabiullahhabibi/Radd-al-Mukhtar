@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:radd_al_mukhtar/features/chapters/presentation/pages/chapters_page.dart';
 import 'package:radd_al_mukhtar/features/splash/presentation/pages/splash_page.dart';
+import 'package:radd_al_mukhtar/features/topics/presentation/pages/topics_page.dart';
 
 // import '../../features/about/presentation/pages/about_page.dart';
 // import '../../features/bookmarks/presentation/pages/bookmarks_page.dart';
@@ -42,6 +43,15 @@ abstract final class AppRouter {
         builder: (context, state) => const ChaptersPage(),
       ),
 
+      GoRoute(
+        path: RoutePaths.topics,
+        name: RouteNames.topics,
+        builder: (context, state) {
+          final chapterId = int.parse(state.pathParameters['chapterId']!);
+
+          return TopicsPage(chapterId: chapterId);
+        },
+      ),
       // GoRoute(
       //   path: RoutePaths.topics,
       //   name: RouteNames.topics,

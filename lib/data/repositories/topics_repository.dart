@@ -21,4 +21,8 @@ class TopicsRepository {
   Stream<List<Topic>> watchTopics(int chapterId) {
     return _topicDao.watchTopics(chapterId);
   }
+
+  Stream<Topic?> watchTopic(int id) {
+    return _topicDao.watchTopic(id);
+  }
 }
