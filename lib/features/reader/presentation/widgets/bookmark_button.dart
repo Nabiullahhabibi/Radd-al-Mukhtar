@@ -20,6 +20,10 @@ class BookmarkButton extends ConsumerWidget {
         ref.watch(readerBookmarkProvider(topicId));
 
     return bookmarkAsync.when(
+      // -----------------------------------------------------------------------
+      // Loading
+      // -----------------------------------------------------------------------
+
       loading: () {
         return const Padding(
           padding: EdgeInsets.all(16),
@@ -33,6 +37,10 @@ class BookmarkButton extends ConsumerWidget {
         );
       },
 
+      // -----------------------------------------------------------------------
+      // Error
+      // -----------------------------------------------------------------------
+
       error: (_, __) {
         return IconButton(
           onPressed: () {
@@ -45,6 +53,10 @@ class BookmarkButton extends ConsumerWidget {
           ),
         );
       },
+
+      // -----------------------------------------------------------------------
+      // Data
+      // -----------------------------------------------------------------------
 
       data: (isBookmarked) {
         return IconButton(
@@ -64,10 +76,6 @@ class BookmarkButton extends ConsumerWidget {
 
             await controller.toggleBookmark(
               topicId,
-            );
-
-            ref.invalidate(
-              readerBookmarkProvider(topicId),
             );
           },
         );

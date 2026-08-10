@@ -50,6 +50,10 @@ class ReaderController {
     return _repository.isBookmarked(topicId);
   }
 
+  Stream<bool> watchIsBookmarked(int topicId) {
+    return _repository.watchIsBookmarked(topicId);
+  }
+
   Future<void> addBookmark(int topicId) {
     return _repository.addBookmark(topicId);
   }
@@ -58,13 +62,7 @@ class ReaderController {
     return _repository.removeBookmark(topicId);
   }
 
-  Future<void> toggleBookmark(int topicId) async {
-    final bookmarked = await isBookmarked(topicId);
-
-    if (bookmarked) {
-      await removeBookmark(topicId);
-    } else {
-      await addBookmark(topicId);
-    }
+  Future<bool> toggleBookmark(int topicId) {
+    return _repository.toggleBookmark(topicId);
   }
 }
