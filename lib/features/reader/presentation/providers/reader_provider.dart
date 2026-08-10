@@ -44,11 +44,19 @@ final readerTopicStreamProvider =
 // -----------------------------------------------------------------------------
 // Bookmark
 // -----------------------------------------------------------------------------
+// this is use only to look once it is not use to update continously
+// final readerBookmarkProvider =
+//     FutureProvider.family<bool, int>((ref, topicId) async {
+//   final controller =
+//       ref.watch(readerControllerProvider);
+
+//   return controller.isBookmarked(topicId);
+// });
 
 final readerBookmarkProvider =
-    FutureProvider.family<bool, int>((ref, topicId) async {
+    StreamProvider.family<bool, int>((ref, topicId) {
   final controller =
       ref.watch(readerControllerProvider);
 
-  return controller.isBookmarked(topicId);
+  return controller.watchIsBookmarked(topicId);
 });

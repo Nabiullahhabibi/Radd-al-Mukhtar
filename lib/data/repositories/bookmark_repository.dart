@@ -1,6 +1,6 @@
 import '../database/app_database.dart';
 import '../database/daos/bookmark_dao.dart';
-
+import '../database/model/bookmark_with_topic.dart';
 class BookmarkRepository {
   final BookmarkDao _bookmarkDao;
 
@@ -10,49 +10,48 @@ class BookmarkRepository {
   // Bookmarks
   // ===========================================================================
 
-  /// Returns all bookmarks.
   Future<List<Bookmark>> getBookmarks() {
     return _bookmarkDao.getBookmarks();
   }
 
-  /// Returns a bookmark by its ID.
   Future<Bookmark?> getBookmark(int id) {
     return _bookmarkDao.getBookmark(id);
   }
 
-  /// Returns the bookmark belonging to a topic.
   Future<Bookmark?> getBookmarkForTopic(int topicId) {
     return _bookmarkDao.getBookmarkForTopic(topicId);
   }
 
   // ===========================================================================
-  // Watch
+  // Bookmarks + Topics
   // ===========================================================================
 
-  /// Watches all bookmarks.
-  Stream<List<Bookmark>> watchBookmarks() {
-    return _bookmarkDao.watchBookmarks();
+  /// Returns every bookmark together with its topic.
+  Future<List<BookmarkWithTopic>> getBookmarksWithTopics() {
+    return _bookmarkDao.getBookmarksWithTopics();
   }
 
-  /// Watches whether a topic is bookmarked.
-  Stream<bool> watchIsBookmarked(int topicId) {
-    return _bookmarkDao.watchIsBookmarked(topicId);
+  /// Watches every bookmark together with its topic.
+  Stream<List<BookmarkWithTopic>> watchBookmarksWithTopics() {
+    return _bookmarkDao.watchBookmarksWithTopics();
   }
 
   // ===========================================================================
-  // Bookmark State
+  // State
   // ===========================================================================
 
-  /// Returns true when the topic is bookmarked.
   Future<bool> isBookmarked(int topicId) {
     return _bookmarkDao.isBookmarked(topicId);
+  }
+
+  Stream<bool> watchIsBookmarked(int topicId) {
+    return _bookmarkDao.watchIsBookmarked(topicId);
   }
 
   // ===========================================================================
   // Create
   // ===========================================================================
 
-  /// Adds a bookmark to a topic.
   Future<void> addBookmark(int topicId) {
     return _bookmarkDao.addTopicBookmark(topicId);
   }
@@ -61,20 +60,18 @@ class BookmarkRepository {
   // Delete
   // ===========================================================================
 
-  /// Removes a bookmark from a topic.
   Future<void> removeBookmark(int topicId) {
     return _bookmarkDao.removeBookmark(topicId);
+  }
+
+  Future<void> removeBookmarkById(int bookmarkId) {
+    return _bookmarkDao.removeBookmarkById(bookmarkId);
   }
 
   // ===========================================================================
   // Toggle
   // ===========================================================================
 
-  /// Toggles the bookmark state.
-  ///
-  /// Returns:
-  /// - true  → topic is now bookmarked
-  /// - false → topic is now unbookmarked
   Future<bool> toggleBookmark(int topicId) {
     return _bookmarkDao.toggleBookmark(topicId);
   }
