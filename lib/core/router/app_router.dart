@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:radd_al_mukhtar/features/bookmarks/presentation/pages/bookmarks_page.dart';
 import 'package:radd_al_mukhtar/features/chapters/presentation/pages/chapters_page.dart';
 import 'package:radd_al_mukhtar/features/reader/presentation/pages/reader_page.dart';
+import 'package:radd_al_mukhtar/features/settings/presentation/pages/settings_page.dart';
 import 'package:radd_al_mukhtar/features/splash/presentation/pages/splash_page.dart';
 import 'package:radd_al_mukhtar/features/topics/presentation/pages/topics_page.dart';
 
@@ -96,17 +97,23 @@ GoRoute(
       // Settings
       // -----------------------------------------------------------------------
 
+      // GoRoute(
+      //   path: RoutePaths.settings,
+      //   name: RouteNames.settings,
+      //   builder: (context, state) {
+      //     return const Scaffold(
+      //       body: Center(
+      //         child: Text('Settings'),
+      //       ),
+      //     );
+      //   },
+      // ),
+
       GoRoute(
-        path: RoutePaths.settings,
-        name: RouteNames.settings,
-        builder: (context, state) {
-          return const Scaffold(
-            body: Center(
-              child: Text('Settings'),
-            ),
-          );
-        },
-      ),
+  path: RoutePaths.settings,
+  name: RouteNames.settings,
+  builder: (context, state) => const SettingsPage(),
+),
 
       // -----------------------------------------------------------------------
       // About

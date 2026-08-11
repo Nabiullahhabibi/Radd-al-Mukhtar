@@ -1,50 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Provides and manages the application theme mode.
+import '../../features/settings/application/settings_controller.dart';
+import '../../features/settings/presentation/providers/settings_provider.dart';
+
+/// Converts the persisted settings theme value into Flutter's ThemeMode.
 ///
-/// Supported modes:
-/// - System
-/// - Light
-/// - Dark
-///
-/// Persistence will be added later using local storage.
+/// Database values:
+/// - system
+/// - light
+/// - dark
 final themeModeProvider =
-    NotifierProvider<ThemeModeNotifier, ThemeMode>(
-  ThemeModeNotifier.new,
-);
+    Provider<ThemeMode>((ref) {
+  return ref.watch(settingsThemeModeProvider);
+});
 
-/// Controls the current application theme mode.
-class ThemeModeNotifier extends Notifier<ThemeMode> {
-  @override
-  ThemeMode build() {
-    return ThemeMode.system;
-  }
 
-  /// Change application theme.
-  void setThemeMode(ThemeMode mode) {
-    state = mode;
-  }
+ThemeMode _themeModeFromString(String value) {
+  switch (value) {
+    case 'light':
+      return ThemeMode.light;
 
-  /// Switch between light and dark mode.
-  void toggleTheme() {
-    state = state == ThemeMode.dark
-        ? ThemeMode.light
-        : ThemeMode.dark;
-  }
+    case 'dark':
+      return ThemeMode.dark;
 
-  /// Use system device theme.
-  void useSystemTheme() {
-    state = ThemeMode.system;
-  }
-
-  /// Set light theme.
-  void useLightTheme() {
-    state = ThemeMode.light;
-  }
-
-  /// Set dark theme.
-  void useDarkTheme() {
-    state = ThemeMode.dark;
+    case 'system':
+    default:
+      return ThemeMode.system;
   }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../data/database/app_database.dart';
-import '../../data/database/tables/settings.dart';
 import '../../data/seed/database_seeder.dart';
 import '../../data/seed/seed_loader.dart';
 
@@ -26,9 +25,7 @@ class InitializationService {
 
   debugPrint('INITIALIZATION: database ready');
 
-    await _createDefaultSettings();
-      debugPrint('INITIALIZATION: settings ready');
-
+  
   debugPrint('INITIALIZATION: completed');
 
   }
@@ -67,31 +64,5 @@ class InitializationService {
   }
 
 
-  // ============================================================
-  // DEFAULT SETTINGS
-  // ============================================================
-
-  Future<void> _createDefaultSettings() async {
-
-    final existingSettings =
-        await (
-          database.select(
-            database.settings,
-          )..limit(1)
-        ).getSingleOrNull();
-
-
-    if (existingSettings != null) {
-      return;
-    }
-
-
-    await database.into(
-      database.settings,
-    ).insert(
-      SettingsCompanion.insert(),
-    );
-
-  }
 
 }

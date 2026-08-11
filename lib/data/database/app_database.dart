@@ -9,14 +9,12 @@ import 'tables/books.dart';
 import 'tables/bookmarks.dart';
 import 'tables/chapters.dart';
 import 'tables/references.dart';
-import 'tables/settings.dart';
 import 'tables/topics.dart';
 
 import 'daos/book_dao.dart';
 import 'daos/chapter_dao.dart';
 import 'daos/topic_dao.dart';
 import 'daos/bookmark_dao.dart';
-import 'daos/settings_dao.dart';
 
 import 'database_constants.dart';
 
@@ -30,16 +28,14 @@ part 'app_database.g.dart';
     Chapters,
     Topics,
     References,
-    Bookmarks,
-    Settings,
+    Bookmarks
   ],
 
   daos: [
     BookDao,
     ChapterDao,
     TopicDao,
-    BookmarkDao,
-    SettingsDao,
+    BookmarkDao
   ],
 )
 class AppDatabase extends _$AppDatabase {
