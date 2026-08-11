@@ -66,6 +66,7 @@ dependencies:
   ####################################################################
 
   google_fonts: ^6.3.2
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:
