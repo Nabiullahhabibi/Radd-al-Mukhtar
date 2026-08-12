@@ -1,35 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:radd_al_mukhtar/shared/widgets/app_navigation_drawer.dart';
 
 import '../providers/settings_provider.dart';
 import '../widgets/font_size_setting.dart';
 import '../widgets/theme_setting_tile.dart';
 
 class SettingsPage extends ConsumerWidget {
-  const SettingsPage({
-    super.key,
-  });
+  const SettingsPage({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    final settings =
-        ref.watch(settingsControllerProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Settings',
-        ),
-      ),
+      appBar: AppBar(title: const Text('Settings')),
+
+      drawer: const AppNavigationDrawer(),
 
       body: settings.when(
         loading: () {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
 
         error: (error, stackTrace) {
@@ -50,24 +41,16 @@ class SettingsPage extends ConsumerWidget {
               // ===============================================================
               // Appearance
               // ===============================================================
-
-              const _SettingsSectionTitle(
-                title: 'Appearance',
-              ),
+              const _SettingsSectionTitle(title: 'Appearance'),
 
               const ThemeSettingTile(),
 
-              const Divider(
-                height: 1,
-              ),
+              const Divider(height: 1),
 
               // ===============================================================
               // Reader
               // ===============================================================
-
-              const _SettingsSectionTitle(
-                title: 'Reader',
-              ),
+              const _SettingsSectionTitle(title: 'Reader'),
 
               const FontSizeSetting(),
             ],
@@ -81,28 +64,18 @@ class SettingsPage extends ConsumerWidget {
 class _SettingsSectionTitle extends StatelessWidget {
   final String title;
 
-  const _SettingsSectionTitle({
-    required this.title,
-  });
+  const _SettingsSectionTitle({required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        16,
-        24,
-        16,
-        8,
-      ),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
 
       child: Text(
         title,
-        style: Theme.of(context)
-            .textTheme
-            .titleSmall
-            ?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
   }

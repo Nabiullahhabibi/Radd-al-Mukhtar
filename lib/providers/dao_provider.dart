@@ -4,7 +4,6 @@ import '../data/database/daos/book_dao.dart';
 import '../data/database/daos/chapter_dao.dart';
 import '../data/database/daos/topic_dao.dart';
 import '../data/database/daos/bookmark_dao.dart';
-import '../data/database/daos/settings_dao.dart';
 
 import 'database_provider.dart';
 
@@ -40,10 +39,3 @@ final bookmarkDaoProvider = Provider<BookmarkDao>((ref) {
   return BookmarkDao(ref.watch(databaseProvider));
 });
 
-// ------------------------------------------------------------
-// Settings DAO
-// ------------------------------------------------------------
-
-final settingsDaoProvider = Provider<SettingsDao>((ref) {
-  return SettingsDao(ref.watch(databaseProvider));
-});

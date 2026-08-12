@@ -25,4 +25,18 @@ class TopicsRepository {
   Stream<Topic?> watchTopic(int id) {
     return _topicDao.watchTopic(id);
   }
+
+  // ===========================================================================
+  // Search
+  // ===========================================================================
+
+  /// Searches topics by number, title and content.
+  Future<List<Topic>> searchTopics(String query) {
+    return _topicDao.searchTopics(query);
+  }
+
+  /// Watches topics matching the search query.
+  Stream<List<Topic>> watchSearchTopics(String query) {
+    return _topicDao.watchSearchTopics(query);
+  }
 }

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 class PashtoContent extends StatelessWidget {
   final String content;
+  final double fontSize;
 
   const PashtoContent({
     super.key,
     required this.content,
+    required this.fontSize,
   });
 
   @override
@@ -19,7 +21,7 @@ class PashtoContent extends StatelessWidget {
         textAlign: TextAlign.justify,
         style: theme.textTheme.bodyLarge?.copyWith(
           fontFamily: 'NotoSansArabic',
-          fontSize: 18,
+          fontSize: fontSize,
           height: 2.0,
         ),
       ),
