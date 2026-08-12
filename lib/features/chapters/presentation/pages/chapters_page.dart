@@ -118,9 +118,6 @@
 //   }
 // }
 
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -133,29 +130,31 @@ import '../widgets/chapter_card.dart';
 import '../widgets/chapters_empty_state.dart';
 
 class ChaptersPage extends ConsumerWidget {
-  const ChaptersPage({
-    super.key,
-  });
+  const ChaptersPage({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final chaptersAsync = ref.watch(chaptersProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Chapters'),
+        actions: [
+          IconButton(
+            tooltip: 'Search',
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              context.push(RoutePaths.search);
+            },
+          ),
+        ],
       ),
 
       drawer: const AppNavigationDrawer(),
 
       body: chaptersAsync.when(
         loading: () {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
 
         error: (error, stackTrace) {
@@ -176,15 +175,11 @@ class ChaptersPage extends ConsumerWidget {
             onRefresh: () async {
               ref.invalidate(chaptersProvider);
 
-              await ref.read(
-                chaptersProvider.future,
-              );
+              await ref.read(chaptersProvider.future);
             },
 
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 12),
 
               itemCount: chapters.length,
 
@@ -195,11 +190,7 @@ class ChaptersPage extends ConsumerWidget {
                   chapter: chapter,
 
                   onTap: () {
-                    context.push(
-                      RoutePaths.topicsForChapter(
-                        chapter.id,
-                      ),
-                    );
+                    context.push(RoutePaths.topicsForChapter(chapter.id));
                   },
                 );
               },
@@ -215,10 +206,7 @@ class _ChaptersErrorState extends StatelessWidget {
   final Object error;
   final VoidCallback onRetry;
 
-  const _ChaptersErrorState({
-    required this.error,
-    required this.onRetry,
-  });
+  const _ChaptersErrorState({required this.error, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -230,11 +218,7 @@ class _ChaptersErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 56,
-              color: theme.colorScheme.error,
-            ),
+            Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
 
             const SizedBox(height: 16),
 

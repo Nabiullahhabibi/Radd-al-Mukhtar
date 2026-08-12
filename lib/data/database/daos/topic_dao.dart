@@ -49,6 +49,70 @@ class TopicDao extends DatabaseAccessor<AppDatabase> with _$TopicDaoMixin {
     )..where((tbl) => tbl.id.equals(topicId))).watchSingleOrNull();
   }
 
+ // ===========================================================================
+  // Search
+  // ===========================================================================
+
+  /// Searches topics by number, titles and content.
+  ///
+  /// Searches:
+  /// - Topic number
+  /// - Arabic title
+  /// - Pashto title
+  /// - Arabic content
+  /// - Pashto content
+  ///
+  /// Results are ordered by chapter and topic reading order.
+  Future<List<Topic>> searchTopics(String query) async {
+    final normalizedQuery = query.trim();
+
+    if (normalizedQuery.isEmpty) {
+      return [];
+    }
+
+    return (select(topics)
+          ..where(
+            (tbl) =>
+                tbl.number.contains(normalizedQuery) |
+                tbl.titleAr.contains(normalizedQuery) |
+                tbl.titlePs.contains(normalizedQuery) |
+                tbl.contentAr.contains(normalizedQuery) |
+                tbl.contentPs.contains(normalizedQuery),
+          )
+          ..orderBy([
+            (tbl) => OrderingTerm.asc(tbl.chapterId),
+            (tbl) => OrderingTerm.asc(tbl.sortOrder),
+          ]))
+        .get();
+  }
+
+  /// Watches search results.
+  ///
+  /// Useful if you want the UI to react automatically when
+  /// the underlying topics table changes.
+  Stream<List<Topic>> watchSearchTopics(String query) {
+    final normalizedQuery = query.trim();
+
+    if (normalizedQuery.isEmpty) {
+      return Stream.value([]);
+    }
+
+    return (select(topics)
+          ..where(
+            (tbl) =>
+                tbl.number.contains(normalizedQuery) |
+                tbl.titleAr.contains(normalizedQuery) |
+                tbl.titlePs.contains(normalizedQuery) |
+                tbl.contentAr.contains(normalizedQuery) |
+                tbl.contentPs.contains(normalizedQuery),
+          )
+          ..orderBy([
+            (tbl) => OrderingTerm.asc(tbl.chapterId),
+            (tbl) => OrderingTerm.asc(tbl.sortOrder),
+          ]))
+        .watch();
+  }
+  
   // ===========================================================================
   // Previous Topic
   // ===========================================================================

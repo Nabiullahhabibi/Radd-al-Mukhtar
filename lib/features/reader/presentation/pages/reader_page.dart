@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/route_paths.dart';
 import '../providers/reader_provider.dart';
+import '../../../settings/presentation/providers/settings_provider.dart';
+
 import '../widgets/arabic_content.dart';
 import '../widgets/bookmark_button.dart';
 import '../widgets/pashto_content.dart';
@@ -18,6 +18,11 @@ class ReaderPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final topicAsync = ref.watch(readerTopicProvider(topicId));
 
+    // final settingsAsync = ref.watch(
+    //   settingsControllerProvider,
+    // );
+
+    final fontSize = ref.watch(readerFontSizeProvider);
     return Scaffold(
       appBar: AppBar(
         title: topicAsync.when(
@@ -59,12 +64,14 @@ class ReaderPage extends ConsumerWidget {
                     horizontal: 20,
                     vertical: 24,
                   ),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
+
                     children: [
-                      // -------------------------------------------------------
+                      // ------------------------------------------------
                       // Topic Header
-                      // -------------------------------------------------------
+                      // ------------------------------------------------
                       _TopicHeader(
                         number: topic.number,
                         titleAr: topic.titleAr,
@@ -75,24 +82,27 @@ class ReaderPage extends ConsumerWidget {
 
                       const SizedBox(height: 32),
 
-                      // -------------------------------------------------------
+                      // ------------------------------------------------
                       // Arabic
-                      // -------------------------------------------------------
-                      ArabicContent(content: topic.contentAr),
+                      // ------------------------------------------------
+                      ArabicContent(
+                        content: topic.contentAr,
+                        fontSize: fontSize,
+                      ),
 
                       const SizedBox(height: 32),
 
-                      // -------------------------------------------------------
-                      // Divider
-                      // -------------------------------------------------------
                       const Divider(),
 
                       const SizedBox(height: 32),
 
-                      // -------------------------------------------------------
+                      // ------------------------------------------------
                       // Pashto
-                      // -------------------------------------------------------
-                      PashtoContent(content: topic.contentPs),
+                      // ------------------------------------------------
+                      PashtoContent(
+                        content: topic.contentPs,
+                        fontSize: fontSize,
+                      ),
 
                       const SizedBox(height: 40),
                     ],
@@ -108,11 +118,103 @@ class ReaderPage extends ConsumerWidget {
             ],
           );
         },
+
+        // return settingsAsync.when(
+        //   loading: () {
+        //     return const Center(
+        //       child: CircularProgressIndicator(),
+        //     );
+        //   },
+
+        //   error: (error, stackTrace) {
+        //     return _ReaderError(
+        //       error: error,
+        //     );
+        //   },
+
+        //   data: (settings) {
+        //     final fontSize =
+        //         settings.readerFontSize;
+
+        //     return Column(
+        //       children: [
+        //         Expanded(
+        //           child: SingleChildScrollView(
+        //             padding: const EdgeInsets.symmetric(
+        //               horizontal: 20,
+        //               vertical: 24,
+        //             ),
+
+        //             child: Column(
+        //               crossAxisAlignment:
+        //                   CrossAxisAlignment.stretch,
+
+        //               children: [
+        //                 // ------------------------------------------------
+        //                 // Topic Header
+        //                 // ------------------------------------------------
+
+        //                 _TopicHeader(
+        //                   number: topic.number,
+        //                   titleAr: topic.titleAr,
+        //                   titlePs: topic.titlePs,
+        //                   startPage: topic.startPage,
+        //                   endPage: topic.endPage,
+        //                 ),
+
+        //                 const SizedBox(
+        //                   height: 32,
+        //                 ),
+
+        //                 // ------------------------------------------------
+        //                 // Arabic
+        //                 // ------------------------------------------------
+
+        //                 ArabicContent(
+        //                   content: topic.contentAr,
+        //                   fontSize: fontSize,
+        //                 ),
+
+        //                 const SizedBox(
+        //                   height: 32,
+        //                 ),
+
+        //                 const Divider(),
+
+        //                 const SizedBox(
+        //                   height: 32,
+        //                 ),
+
+        //                 // ------------------------------------------------
+        //                 // Pashto
+        //                 // ------------------------------------------------
+
+        //                 PashtoContent(
+        //                   content: topic.contentPs,
+        //                   fontSize: fontSize,
+        //                 ),
+
+        //                 const SizedBox(
+        //                   height: 40,
+        //                 ),
+        //               ],
+        //             ),
+        //           ),
+        //         ),
+
+        //         ReaderBottomBar(
+        //           topicId: topic.id,
+        //           chapterId: topic.chapterId,
+        //           sortOrder: topic.sortOrder,
+        //         ),
+        //       ],
+        //     );
+        //   },
+        // );
       ),
     );
   }
 }
-
 // =============================================================================
 // Topic Header
 // =============================================================================

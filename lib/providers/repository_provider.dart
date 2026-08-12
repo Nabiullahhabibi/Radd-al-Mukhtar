@@ -5,7 +5,6 @@ import '../data/repositories/chapters_repository.dart';
 import '../data/repositories/topics_repository.dart';
 import '../data/repositories/reader_repository.dart';
 import '../data/repositories/bookmark_repository.dart';
-import '../data/repositories/settings_repository.dart';
 
 import 'dao_provider.dart';
 
@@ -61,16 +60,5 @@ final bookmarkRepositoryProvider =
     Provider<BookmarkRepository>((ref) {
   return BookmarkRepository(
     ref.watch(bookmarkDaoProvider),
-  );
-});
-
-// ------------------------------------------------------------
-// Settings
-// ------------------------------------------------------------
-
-final settingsRepositoryProvider =
-    Provider<SettingsRepository>((ref) {
-  return SettingsRepository(
-    ref.watch(settingsDaoProvider),
   );
 });
