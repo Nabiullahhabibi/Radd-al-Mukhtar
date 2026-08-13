@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:radd_al_mukhtar/features/about/presentation/pages/about_page.dart';
 import 'package:radd_al_mukhtar/features/bookmarks/presentation/pages/bookmarks_page.dart';
 import 'package:radd_al_mukhtar/features/chapters/presentation/pages/chapters_page.dart';
 import 'package:radd_al_mukhtar/features/reader/presentation/pages/reader_page.dart';
@@ -36,7 +37,6 @@ abstract final class AppRouter {
         builder: (context, state) => const SplashPage(),
       ),
 
-     
       GoRoute(
         path: RoutePaths.chapters,
         name: RouteNames.chapters,
@@ -53,39 +53,31 @@ abstract final class AppRouter {
         },
       ),
 
-
-       GoRoute(
+      GoRoute(
         path: RoutePaths.reader,
         name: RouteNames.reader,
         builder: (context, state) {
-          final topicId = int.parse(
-            state.pathParameters['topicId']!,
-          );
+          final topicId = int.parse(state.pathParameters['topicId']!);
 
-          return ReaderPage(
-            topicId: topicId,
-          );
+          return ReaderPage(topicId: topicId);
         },
       ),
 
-GoRoute(
-  path: RoutePaths.bookmarks,
-  name: RouteNames.bookmarks,
-  builder: (context, state) =>
-      const BookmarksPage(),
-),
+      GoRoute(
+        path: RoutePaths.bookmarks,
+        name: RouteNames.bookmarks,
+        builder: (context, state) => const BookmarksPage(),
+      ),
 
-
-   // -----------------------------------------------------------------------
+      // -----------------------------------------------------------------------
       // Bookmarks
       // -----------------------------------------------------------------------
+      GoRoute(
+        path: RoutePaths.search,
+        name: RouteNames.search,
+        builder: (context, state) => const SearchPage(),
+      ),
 
-
-GoRoute(
-  path: RoutePaths.search,
-  name: RouteNames.search,
-  builder: (context, state) => const SearchPage(),
-),
       // GoRoute(
       //   path: RoutePaths.search,
       //   name: RouteNames.search,
@@ -97,8 +89,6 @@ GoRoute(
       //     );
       //   },
       // ),
-
-   
 
       // -----------------------------------------------------------------------
       // Settings
@@ -115,30 +105,22 @@ GoRoute(
       //     );
       //   },
       // ),
-
       GoRoute(
-  path: RoutePaths.settings,
-  name: RouteNames.settings,
-  builder: (context, state) => const SettingsPage(),
-),
+        path: RoutePaths.settings,
+        name: RouteNames.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
 
       // -----------------------------------------------------------------------
       // About
       // -----------------------------------------------------------------------
-
       GoRoute(
         path: RoutePaths.about,
-        name: RouteNames.about,
         builder: (context, state) {
-          return const Scaffold(
-            body: Center(
-              child: Text('About'),
-            ),
-          );
+          return const AboutPage();
         },
       ),
     ],
-
 
     errorBuilder: (context, state) {
       return Scaffold(

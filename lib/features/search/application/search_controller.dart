@@ -24,10 +24,7 @@ class SearchState {
   bool get hasResults => results.isNotEmpty;
 
   bool get isEmpty =>
-      hasQuery &&
-      !isSearching &&
-      error == null &&
-      results.isEmpty;
+      hasQuery && !isSearching && error == null && results.isEmpty;
 
   SearchState copyWith({
     String? query,
@@ -45,7 +42,7 @@ class SearchState {
   }
 }
 
-class SearchController extends Notifier<SearchState> {
+class SearchController extends AutoDisposeNotifier<SearchState> {
   late final TopicsRepository _topicsRepository;
 
   Timer? _debounce;
@@ -78,18 +75,14 @@ class SearchController extends Notifier<SearchState> {
       clearError: true,
     );
 
-    _debounce = Timer(
-      const Duration(milliseconds: 350),
-      () {
-        _performSearch(query);
-      },
-    );
+    _debounce = Timer(const Duration(milliseconds: 350), () {
+      _performSearch(query);
+    });
   }
 
   Future<void> _performSearch(String query) async {
     try {
-      final results =
-          await _topicsRepository.searchTopics(query);
+      final results = await _topicsRepository.searchTopics(query);
 
       if (state.query.trim() != query) {
         return;
@@ -126,10 +119,7 @@ class SearchController extends Notifier<SearchState> {
       return;
     }
 
-    state = state.copyWith(
-      isSearching: true,
-      clearError: true,
-    );
+    state = state.copyWith(isSearching: true, clearError: true);
 
     await _performSearch(query);
   }
